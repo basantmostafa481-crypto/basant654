@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="بيئة تعلم إلكترونية تفاعلية لمقرر البرمجة والذكاء الاصطناعي للصف الأول الثانوي">
+<title>أكاديمية المبرمج الصغير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><div class="brand-icon"><i class="fa-solid fa-code"></i></div><div><h1>أكاديمية المبرمج الصغير</h1><p>البرمجة والذكاء الاصطناعي - الصف الأول الثانوي</p></div></div>
+<div class="student-chip"><i class="fa-solid fa-user-graduate"></i> <span id="studentNameHeader">طالب الأكاديمية</span> | <span id="headerPoints">نسبة الإتقان: 0%</span></div>
+</header>
+<main class="container">
+<section id="pretestPage" class="page">
+<div class="hero-card"><div class="hero-text"><span class="eyebrow">بيئة تعلم إلكترونية تفاعلية</span><h2>البرمجة والذكاء الاصطناعي</h2><p>قبل أن تبدأ، أجب عن الاختبار القبلي لقياس معلوماتك السابقة. الهدف ليس الدرجة، بل تحديد مستواك قبل التعلم.</p><div class="student-fields"><input id="studentName" type="text" placeholder="الاسم بالكامل"><input id="studentClass" type="text" placeholder="الفصل الدراسي"></div><button class="btn btn-primary" id="beginPretest">ابدأ الاختبار القبلي <i class="fa-solid fa-arrow-left"></i></button></div><div class="hero-art"><div class="hero-circle"><i class="fa-solid fa-laptop-code"></i></div><span class="floating-code">&lt;/&gt;</span><span class="floating-star"><i class="fa-solid fa-lightbulb"></i></span></div></div>
+<div class="info-grid"><div class="info-card"><i class="fa-solid fa-clipboard-question"></i><h3>اختبار قبلي وبعدي</h3><p>قياس مستوى التعلم قبل وبعد دراسة الوحدات.</p></div><div class="info-card"><i class="fa-solid fa-book-open"></i><h3>18 درسًا - 5 وحدات</h3><p>محتوى تفاعلي، محاكاة، ومعمل كود في كل درس.</p></div><div class="info-card"><i class="fa-solid fa-trophy"></i><h3>تقييم مستمر</h3><p>اختبارات، سيناريوهات اتخاذ قرار، ومناقشات.</p></div></div>
+<div id="pretestArea"></div>
+</section>
+<section id="homePage" class="page hidden">
+<div class="welcome-banner"><div><span class="eyebrow">لوحة التعلم الخاصة بك</span><h2>أهلًا بك <span id="welcomeName"></span></h2><p>تابع تقدمك، وأكمل الوحدات، وطبق ما تعلمته في معمل الكود.</p><div id="badgesArea" style="margin-top:10px"></div></div><div class="welcome-icon"><i class="fa-solid fa-graduation-cap"></i></div></div>
+<div class="progress-card"><div class="progress-heading"><div><h3>تقدمك في التعلم</h3><p>نسبة إتمام الدروس والاختبارات</p></div><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div><div class="progress-details"><span><i class="fa-solid fa-circle-check"></i> الدروس المكتملة: <b id="completedCount">0</b> من 18</span><span id="progressMessage">ابدأ أول درس الآن</span><span id="totalPoints">نسبة الإتقان: 0%</span></div></div>
+<div class="section-heading"><div><span class="eyebrow">المحتوى التعليمي</span><h2>الوحدات والدروس</h2><p>اختر الوحدة ثم افتح الدرس.</p></div></div>
+<div id="unitsContainer" class="units-container"></div>
+<div class="final-test-card"><div class="final-test-icon"><i class="fa-solid fa-award"></i></div><div><h3>هل أنهيت جميع الدروس؟</h3><p>بعد إكمال الدروس واختباراتها يمكنك الانتقال إلى الاختبار البعدي والحصول على شهادة الإتمام.</p></div><button id="goPosttest" class="btn btn-primary" disabled>الاختبار البعدي</button></div>
+</section>
+<section id="lessonPage" class="page hidden"><div class="breadcrumb"><button class="text-btn" id="backToUnits"><i class="fa-solid fa-arrow-right"></i> العودة إلى الوحدات</button><span id="lessonBreadcrumb"></span></div><div id="lessonContent"></div></section>
+<section id="lessonQuizPage" class="page hidden"><div class="quiz-header"><span class="eyebrow">اختبار الدرس</span><h2 id="lessonQuizTitle">اختبار الدرس</h2><p>أجب عن الأسئلة العشرة ثم اضغط على تسليم الإجابات.</p><div class="quiz-counter" id="lessonQuizCounter">10 أسئلة</div></div><div id="lessonQuizArea"></div></section>
+<section id="posttestPage" class="page hidden"><div class="page-heading"><span class="eyebrow">المرحلة الختامية</span><h2>الاختبار البعدي</h2><p>أجب عن الأسئلة التالية لقياس ما اكتسبته بعد دراسة الوحدات والدروس.</p></div><div id="posttestArea"></div></section>
+<section id="resultsPage" class="page hidden"><div class="results-hero"><div class="results-icon"><i class="fa-solid fa-trophy"></i></div><span class="eyebrow">تم إتمام المقرر</span><h2>نتائج رحلتك التعليمية</h2><p id="resultStudentName"></p></div><div id="resultsArea"></div><div class="center-actions"><button class="btn btn-outline" id="returnHome"><i class="fa-solid fa-house"></i> العودة إلى الوحدات</button></div></section>
+</main>
+<footer class="footer"><div class="footer-logo"><i class="fa-solid fa-code"></i></div><h3>أكاديمية المبرمج الصغير</h3><p>بيئة تعلم إلكترونية تفاعلية لمقرر البرمجة والذكاء الاصطناعي - الصف الأول الثانوي</p><span>© 2026 جميع الحقوق محفوظة</span></footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
